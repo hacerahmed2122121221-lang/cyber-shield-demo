@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأمن السيبراني | أحمد أيمن فكري - CyberShield</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{font-family:'Cairo','Tajawal',sans-serif}
+html{scroll-behavior:smooth}
+body{background:#020617;color:#e2e8f0;overflow-x:hidden}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#020617}::-webkit-scrollbar-thumb{background:linear-gradient(#06b6d4,#10b981);border-radius:20px}
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09)}
+.glass2{background:linear-gradient(145deg,rgba(6,182,212,.12),rgba(16,185,129,.08));border:1px solid rgba(6,182,212,.25)}
+.neon{box-shadow:0 0 35px rgba(6,182,212,.35),0 0 70px rgba(16,185,129,.12)}
+.text-grad{background:linear-gradient(90deg,#22d3ee,#34d399,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-img{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulseDot{0%{transform:scale(1);opacity:1}100%{transform:scale(3.2);opacity:0}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#f43f5e}
+.dot:before{content:'';position:absolute;inset:0;border-radius:50%;background:#f43f5e;animation:pulseDot 1.8s infinite}
+.card{transition:.35s}.card:hover{transform:translateY(-8px);border-color:#22d3ee!important;box-shadow:0 20px 40px rgba(0,0,0,.45),0 0 25px rgba(34,211,238,.22)}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s}.reveal.show{opacity:1;transform:none}
+input,textarea,select{outline:none}input:focus,textarea:focus{border-color:#22d3ee!important;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.term{font-family:monospace;direction:ltr;text-align:left}
+.marquee{display:flex;gap:2rem;animation:scroll 22s linear infinite;width:max-content}@keyframes scroll{to{transform:translateX(50%)}}
+.progress-ring{transform:rotate(-90deg)}
+.check-item input{accent-color:#10b981;width:20px;height:20px}
+.tab-active{background:#0891b2!important;color:white!important;border-color:#22d3ee!important}
+.shine{position:relative;overflow:hidden}.shine:after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}@keyframes shine{100%{left:130%}}
+/* صورة الواجهة: ضبط القص بحيث يظهر الوجه والشاشات */
+.hero-photo{object-position:center 15%}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="bg-cyan-500 text-slate-950 text-[13px] md:text-sm font-bold">
+<div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+<p class="truncate"><i class="fa-solid fa-shield-halved ml-1"></i> موقع توعوي عن الأمن السيبراني والمعلومات العامة - حمايتك الرقمية تبدأ من هنا</p>
+<p class="hidden md:block shrink-0">تصميم: أحمد أيمن فكري ✨</p>
+</div>
+</div>
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-[#020617]/90 backdrop-blur-xl border-b border-white/10">
+<div class="max-w-7xl mx-auto px-4 h-[74px] flex items-center justify-between">
+<a href="#" class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 grid place-items-center text-2xl text-white neon"><i class="fa-solid fa-shield-halved"></i></div>
+<div><p class="font-black text-xl leading-none">CYBER<span class="text-cyan-400">SHIELD</span></p><p class="text-[11px] text-slate-400">بواسطة أحمد أيمن فكري</p></div>
+</a>
+<nav class="hidden lg:flex items-center gap-7 font-bold text-[15px] text-slate-300">
+<a href="#home" class="text-cyan-400">الرئيسية</a><a href="#threats" class="hover:text-cyan-300">التهديدات</a><a href="#live" class="hover:text-cyan-300">الرصد المباشر</a><a href="#tools" class="hover:text-cyan-300">الأدوات</a><a href="#quiz" class="hover:text-cyan-300">الاختبار</a><a href="#info" class="hover:text-cyan-300">معلومات عامة</a>
+</nav>
+<div class="flex items-center gap-2">
+<button onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})" class="hidden sm:block bg-cyan-500 hover:bg-cyan-400 text-white font-extrabold px-4 py-2.5 rounded-xl">اختبر نفسك</button>
+<button id="menuBtn" class="lg:hidden w-11 h-11 glass rounded-xl text-xl"><i class="fa-solid fa-bars"></i></button>
+</div>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 px-4 py-4 space-y-3 font-bold"><a class="block" href="#threats">التهديدات</a><a class="block" href="#tools">الأدوات</a><a class="block" href="#quiz">الاختبار</a><a class="block" href="#info">معلومات عامة</a><a class="block" href="#designer">المصمم</a></div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative overflow-hidden">
+<canvas id="matrix" class="absolute inset-0 w-full h-full opacity-[0.16]"></canvas>
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/30 blur-[100px] rounded-full"></div>
+<div class="absolute top-40 -right-20 w-96 h-96 bg-emerald-500/20 blur-[100px] rounded-full"></div>
+<div class="relative max-w-7xl mx-auto px-4 pt-10 pb-16 lg:pt-16 grid lg:grid-cols-2 gap-10 items-center">
+<div>
+<div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm font-bold text-cyan-300"><span class="w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span> نظام الحماية نشط الآن • <span id="liveClock">00:00:00</span></div>
+<h1 class="text-[42px] leading-[1.05] md:text-6xl font-black mt-5">الأمن السيبراني<br><span class="text-grad">درعك في العالم الرقمي</span></h1>
+<p class="text-slate-300 text-lg leading-8 mt-5">تعلّم كيف تحمي بياناتك وحساباتك وأجهزتك من الاختراق والتصيد والفيروسات، من خلال معلومات مبسطة وأدوات تفاعلية واختبارات ذكية في موقع واحد.</p>
+
+<div class="glass rounded-2xl p-2 flex mt-6 max-w-xl">
+<input id="heroSearch" placeholder="ابحث عن مصطلح: فيروس، تشفير، VPN..." class="flex-1 bg-transparent px-3 text-white placeholder:text-slate-400 border-0">
+<button onclick="heroSearchFunc()" class="bg-gradient-to-l from-cyan-500 to-emerald-500 px-5 py-3 rounded-xl font-black shrink-0"><i class="fa-solid fa-magnifying-glass"></i> بحث</button>
+</div>
+<p id="searchResult" class="text-sm text-cyan-300 mt-2 h-5 font-bold"></p>
+
+<div class="flex flex-wrap gap-3 mt-5">
+<button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})" class="bg-cyan-500 hover:bg-cyan-400 px-6 py-3.5 rounded-2xl font-black shine">🔐 افحص كلمة مرورك</button>
+<button onclick="openTerminalFocus()" class="glass px-6 py-3.5 rounded-2xl font-black hover:border-cyan-400">💻 جرّب المحاكاة</button>
+</div>
+
+<div class="grid grid-cols-3 gap-3 mt-8 max-w-xl text-center">
+<div class="glass rounded-2xl p-3"><p class="text-2xl font-black text-cyan-400"><span class="counter" data-target="94">0</span>%</p><p class="text-xs text-slate-400 font-bold">هجمات بسبب خطأ بشري</p></div>
+<div class="glass rounded-2xl p-3"><p class="text-2xl font-black text-emerald-400"><span class="counter" data-target="39">0</span> ث</p><p class="text-xs text-slate-400 font-bold">هجمة كل فترة قصيرة</p></div>
+<div class="glass rounded-2xl p-3"><p class="text-2xl font-black text-violet-400">+<span class="counter" data-target="300">0</span>%</p><p class="text-xs text-slate-400 font-bold">زيادة الاحتيال الرقمي</p></div>
+</div>
+</div>
+
+<div class="relative">
+<div class="relative rounded-[28px] overflow-hidden border border-cyan-400/30 neon">
+<!--
+  صورة الواجهة: احفظ صورتك المرفقة باسم ahmed-hero.png في نفس مجلد هذا الملف وستظهر هنا تلقائياً.
+  (أو ضع رابط الصورة بدلاً من ahmed-hero.png في خاصية src بالأسفل)
+  إلى أن يوضع الملف، يظهر الرسم البديل heroArt المستوحى من الصورة.
+-->
+<svg id="heroArt" style="display:none" class="w-full h-[420px] md:h-[520px]" viewBox="0 60 864 1092" preserveAspectRatio="xMidYMin slice" role="img" aria-label="رسم لأحمد أيمن فكري أمام شاشات حمراء">
+<defs>
+<radialGradient id="haBg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#8f1a18"/><stop offset=".55" stop-color="#3a0b0c"/><stop offset="1" stop-color="#080304"/></radialGradient>
+<linearGradient id="haScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0708"/><stop offset="1" stop-color="#6b1212"/></linearGradient>
+<linearGradient id="haJacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2828"/><stop offset="1" stop-color="#100e0f"/></linearGradient>
+<linearGradient id="haSkin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9683f"/><stop offset=".5" stop-color="#d79a68"/><stop offset="1" stop-color="#c17b4c"/></linearGradient>
+<linearGradient id="haLens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#200405"/><stop offset="1" stop-color="#a81d1a"/></linearGradient>
+<pattern id="haCode" width="90" height="48" patternUnits="userSpaceOnUse"><path d="M6 8h44M14 20h62M14 32h34M6 44h54" stroke="#f0443a" stroke-width="3" stroke-dasharray="13 4 7 4" opacity=".6"/></pattern>
+<pattern id="haKeys" width="26" height="24" patternUnits="userSpaceOnUse"><rect width="26" height="24" fill="#d3261f"/><rect x="2" y="2" width="22" height="19" rx="3" fill="#1b1718"/></pattern>
+<filter id="haGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<g id="haSkull"><path d="M-34-8C-36-50 36-50 34-8 34 6 26 10 22 16L20 36H-20L-22 16C-26 10-34 6-34-8Z" fill="#ff5a4d"/><path d="M-26-8l20 7-4 13-14-3ZM26-8L6-1l4 13 14-3ZM0 10l-5 11H5ZM-10 25v11M0 25v11M10 25v11" fill="#2a0506" stroke="#2a0506" stroke-width="3"/></g>
+</defs>
+<rect width="864" height="1152" fill="url(#haBg)"/>
+<g fill="none" stroke="#0b0607" stroke-width="6"><path d="M720 0V190M738 0c-14 80 14 120 0 190M270 220c60 50 110 60 170 50M70 310v110M600 400v60"/></g>
+<g stroke="#171112" stroke-width="10" stroke-linejoin="round" fill="url(#haScreen)">
+<path d="M46 86L280 172 246 336 12 294Z"/><path d="M430 218l60-6v96l-52 4Z"/><path d="M474 124L640 98 664 400 498 408Z"/><path d="M680 198L880 146V350L700 372Z"/>
+<path d="M-10 428H130V608H-10Z"/><path d="M430 440H668V622H430Z"/><path d="M676 432L850 414V640L676 622Z"/>
+</g>
+<g fill="url(#haCode)"><path d="M56 100L266 178 238 322 24 284Z"/><path d="M484 134L632 110 654 390 506 398Z" opacity=".45"/><path d="M0 440H120V600H0ZM440 452H556V610H440Z"/><path d="M690 210L740 197V355L708 360Z"/><path d="M686 446h46v170h-46Z"/></g>
+<g filter="url(#haGlow)"><circle cx="160" cy="222" r="34" fill="#2a0506" stroke="#ff5a4d" stroke-width="4" stroke-dasharray="38 10"/><use href="#haSkull" transform="translate(160 222) scale(.58)"/>
+<path d="M530 238C492 196 526 158 566 184L548 154 582 172 606 194 588 206 562 200C530 196 546 224 560 236M606 238C652 270 600 312 566 288 520 268 510 312 554 312 610 308 570 334 580 362" fill="none" stroke="#f0443a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><use href="#haSkull" transform="translate(570 250) scale(1.05)"/></g>
+<g fill="none" stroke="#ff5a4d" stroke-width="3"><path d="M778 246L742 236M778 246L772 214M778 246L814 224M778 246L748 280M778 246L814 262M792 326l14-14 10 12 14-22 12 18 22-14M566 480c18-40 26 40 44 0s24 20 36-10M734 600l16-20 14 12 18-26 16 18 24-22M730 470l90 70M820 450l-80 100M766 450v100"/></g>
+<g fill="#f0443a"><path d="M560 596v-22h8v-12h8v20h8v-28h8v16h8v-24h8v30h8v-20h8v14h8v-26h8v52Z"/><rect x="734" y="228" width="16" height="12"/><rect x="764" y="206" width="16" height="12"/><rect x="806" y="216" width="16" height="12"/><rect x="740" y="274" width="16" height="12"/><rect x="806" y="256" width="16" height="12"/></g>
+<path d="M0 670H864V790H0Z" fill="#2b1110"/><path d="M0 780h70v190H0Z" fill="#151011"/><path d="M56 850v80" stroke="#ff3a2f" stroke-width="4"/>
+<!-- الكرسي -->
+<path d="M100 860C40 700 40 590 90 540 120 470 120 390 170 372 240 350 300 370 320 420L330 900 210 1152H170Z" fill="#171415" stroke="#c4221d" stroke-width="6"/><path d="M76 560c20-20 40 0 38 40l10 120C88 680 66 620 76 560ZM166 510l40-18-14 56-36 16Z" fill="#b8231d"/>
+<!-- الجسم -->
+<path d="M290 890L520 880 600 920 430 1152H270Z" fill="#1d1a19"/>
+<path d="M300 545L410 540 450 760 505 890 350 930 320 700Z" fill="#dfc99c"/><path d="M400 610c-20 90-30 180-10 280M350 640c20 90 0 180 20 260" stroke="#a98d60" stroke-width="4" fill="none" opacity=".6"/>
+<path d="M300 440L392 470 398 570C370 590 326 580 300 545Z" fill="#9c5d38"/>
+<path d="M292 490C230 490 200 540 180 570 130 610 120 690 106 800 100 880 150 920 250 940L330 900 350 930 358 740C350 660 330 610 300 560Z" fill="url(#haJacket)" stroke="#080606" stroke-width="5"/>
+<path d="M400 520C440 530 440 560 470 580 510 610 520 680 560 720L660 775 630 830C560 830 510 810 485 780L538 900 460 800C430 700 440 620 396 570Z" fill="url(#haJacket)" stroke="#b8231d" stroke-width="4"/>
+<path d="M296 552C340 620 354 700 354 920M398 566C430 640 420 740 530 890" fill="none" stroke="#8c8580" stroke-width="5" stroke-dasharray="4 3"/>
+<path d="M120 680l70 10-10 80-70-10ZM316 692l12 86M290 580l12 145M440 580l8 120" fill="none" stroke="#070505" stroke-width="6"/>
+<!-- الرأس -->
+<path d="M300 400C296 480 330 530 380 540 420 536 440 480 440 400L430 340H310Z" fill="url(#haSkin)" stroke="#2a130b" stroke-width="4"/>
+<path d="M334 500c20 24 66 26 80 4-2 28-18 36-34 36-20-2-38-18-46-40Z" fill="#2c1710"/>
+<path d="M356 474c22 8 44 6 60-4-4 32-46 38-60 4Z" fill="#fff" stroke="#612c1c" stroke-width="4"/>
+<path d="M398 420l14 32-18 4" fill="none" stroke="#8a4c2c" stroke-width="4"/>
+<path d="M276 460C262 340 290 298 350 298 420 298 446 330 446 392 400 350 330 350 300 400L292 470Z" fill="#1b191a" stroke="#070506" stroke-width="5"/><path d="M286 410C310 340 380 326 444 366" fill="none" stroke="#3b3637" stroke-width="5"/>
+<path d="M378 336l8-5 10 13h-12ZM388 327l8-5 17 22h-12ZM399 320l8-4 18 28h-11Z" fill="#fff"/>
+<path d="M312 404h30M394 404h20" stroke="#0a0607" stroke-width="7"/><rect x="340" y="394" width="56" height="47" rx="16" fill="url(#haLens)" stroke="#0a0607" stroke-width="6"/><rect x="411" y="396" width="42" height="47" rx="15" fill="url(#haLens)" stroke="#0a0607" stroke-width="6"/><path d="M352 414h32M352 424h24M420 416h24M420 426h18" stroke="#ff5a4d" stroke-width="3" stroke-dasharray="6 3"/>
+<!-- المكتب والأيدي -->
+<path d="M400 1152L650 830 864 770V1152Z" fill="#4b241c"/><path d="M640 830L808 818 730 1024 550 990Z" fill="#151213" stroke="#070505" stroke-width="5"/><path d="M646 842L792 830 716 1004 572 978Z" fill="url(#haKeys)"/>
+<path d="M640 784C690 770 730 780 756 820L750 840 728 822 734 846 710 826 700 850C670 850 640 830 636 810Z" fill="#c98a5b" stroke="#2a130b" stroke-width="4"/>
+<path d="M284 900C340 890 390 920 416 970L410 1016 390 980 380 1026 362 984 350 1020 330 980C300 970 270 940 284 900Z" fill="#c98a5b" stroke="#2a130b" stroke-width="4"/>
+<path d="M130 920l160 50v24l-160-40Z" fill="#1d1a1b" stroke="#070505" stroke-width="4"/><path d="M430 1152L520 1030 790 1070 760 1152Z" fill="#181314"/><ellipse cx="610" cy="1072" rx="70" ry="36" fill="#1b1718" stroke="#ff3a2f" stroke-width="4"/>
+<path d="M838 380h26v390l-68 14Z" fill="#0c0a0b" stroke="#2c2526" stroke-width="4"/>
+</svg>
+<img src="ahmed-hero.png" alt="أحمد أيمن فكري أمام شاشات الأمن السيبراني" onerror="this.style.display='none';document.getElementById('heroArt').style.display='block'" class="hero-photo w-full h-[420px] md:h-[520px] object-cover">
+<div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent"></div>
+<div class="absolute bottom-4 right-4 left-4 glass rounded-2xl p-4 flex items-center gap-4">
+<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" class="w-14 h-14 rounded-2xl object-cover border-2 border-cyan-400">
+<div class="flex-1"><p class="text-xs text-cyan-300 font-bold">مصمم ومطور الموقع</p><p class="font-black text-lg leading-6">أحمد أيمن فكري</p><p class="text-xs text-slate-300">مهتم بالأمن السيبراني والتقنية ونشر الوعي الرقمي</p></div>
+<span class="bg-emerald-500 text-xs font-black px-3 py-1.5 rounded-full">موثّق ✓</span>
+</div>
+<div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-black px-3 py-2 rounded-full animate-pulse">● LIVE THREAT MONITOR</div>
+</div>
+<div class="hero-img absolute -top-4 -left-2 md:-left-4 glass2 rounded-2xl px-4 py-3 flex items-center gap-3"><i class="fa-solid fa-lock text-2xl text-emerald-400"></i><div><p class="font-black text-sm">تشفير قوي</p><p class="text-[11px] text-slate-300">AES-256 Protection</p></div></div>
+<div class="hero-img absolute top-[42%] -right-2 glass rounded-2xl px-4 py-3" style="animation-delay:1s"><p class="text-xs text-slate-300 font-bold">هجمات تم صدها اليوم</p><p id="blockedCount" class="font-black text-xl text-cyan-300">12,847</p></div>
+</div>
+</div>
+<div class="relative border-y border-white/10 bg-white/[0.03] overflow-hidden py-3"><div class="marquee font-bold text-sm text-slate-300"><span>🛡️ فعّل المصادقة الثنائية</span><span>🔑 لا تشارك كلمة المرور</span><span>⚠️ احذر روابط التصيد</span><span>🔄 حدّث برامجك دائماً</span><span>💾 انسخ بياناتك احتياطياً</span><span>🛡️ فعّل المصادقة الثنائية</span><span>🔑 لا تشارك كلمة المرور</span><span>⚠️ احذر روابط التصيد</span></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="max-w-7xl mx-auto px-4 py-14">
+<div class="text-center reveal"><p class="text-cyan-400 font-black">01 • الأساسيات</p><h2 class="text-3xl md:text-4xl font-black mt-2">ما هو الأمن السيبراني؟</h2><p class="text-slate-400 mt-3 max-w-2xl mx-auto leading-7">هو حماية الأنظمة والشبكات والبيانات من الهجمات الرقمية التي تهدف للسرقة أو التعطيل أو التجسس.</p></div>
+<div class="grid md:grid-cols-3 gap-5 mt-8">
+<div class="glass card rounded-[24px] p-6 reveal"><div class="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-400 grid place-items-center text-2xl"><i class="fa-solid fa-user-shield"></i></div><h3 class="font-black text-xl mt-4">السرية Confidentiality</h3><p class="text-slate-400 leading-7 mt-2 text-[15px]">ألا يصل لبياناتك إلا الأشخاص المصرّح لهم فقط، باستخدام التشفير وكلمات المرور القوية.</p><button onclick="showInfo('السرية','هي حماية المعلومات من الوصول غير المصرح به. مثال: تشفير محادثاتك وملفاتك بحيث لا يقرأها إلا أنت والطرف الآخر.')" class="text-cyan-400 font-black mt-4">اعرف أكثر ←</button></div>
+<div class="glass card rounded-[24px] p-6 reveal"><div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 grid place-items-center text-2xl"><i class="fa-solid fa-file-shield"></i></div><h3 class="font-black text-xl mt-4">السلامة Integrity</h3><p class="text-slate-400 leading-7 mt-2 text-[15px]">أن تبقى بياناتك صحيحة وغير معدّلة بدون علمك، مثل حماية الدرجات والتحويلات البنكية.</p><button onclick="showInfo('السلامة','تعني عدم تغيير البيانات أو حذفها بدون إذن. تستخدم الأنظمة البصمة الرقمية Hash لاكتشاف أي تعديل حتى لو حرف واحد.')" class="text-emerald-400 font-black mt-4">اعرف أكثر ←</button></div>
+<div class="glass card rounded-[24px] p-6 reveal"><div class="w-14 h-14 rounded-2xl bg-violet-500/20 text-violet-400 grid place-items-center text-2xl"><i class="fa-solid fa-server"></i></div><h3 class="font-black text-xl mt-4">التوفر Availability</h3><p class="text-slate-400 leading-7 mt-2 text-[15px]">أن تكون الخدمة متاحة وقت الحاجة، وحمايتها من هجمات حجب الخدمة DDoS والتعطيل.</p><button onclick="showInfo('التوفر','يعني أن الموقع أو النظام يعمل دائماً عند الحاجة. يتم ذلك بالنسخ الاحتياطي وخوادم بديلة وحماية من هجمات DDoS.')" class="text-violet-400 font-black mt-4">اعرف أكثر ←</button></div>
+</div>
+</section>
+
+<!-- THREATS -->
+<section id="threats" class="max-w-7xl mx-auto px-4 py-8">
+<div class="flex flex-wrap items-end justify-between gap-4 reveal"><div><p class="text-red-400 font-black">02 • اعرف عدوك</p><h2 class="text-3xl md:text-4xl font-black mt-1">أخطر التهديدات السيبرانية</h2></div>
+<div class="flex gap-2 flex-wrap"><button onclick="filterThreat('all',this)" class="threat-btn tab-active glass px-4 py-2 rounded-full font-bold text-sm">الكل</button><button onclick="filterThreat('malware',this)" class="threat-btn glass px-4 py-2 rounded-full font-bold text-sm">برمجيات خبيثة</button><button onclick="filterThreat('human',this)" class="threat-btn glass px-4 py-2 rounded-full font-bold text-sm">هندسة اجتماعية</button><button onclick="filterThreat('network',this)" class="threat-btn glass px-4 py-2 rounded-full font-bold text-sm">هجمات شبكات</button></div></div>
+
+<div id="threatGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-7">
+<!-- card -->
+<div class="threat-card glass card rounded-[22px] overflow-hidden reveal" data-cat="human"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="bg-red-500/20 text-red-300 text-xs font-black px-2 py-1 rounded-full">خطر عالي جداً</span><h3 class="font-black text-lg mt-3">🎣 التصيد الاحتيالي Phishing</h3><p class="text-sm text-slate-400 leading-6 mt-1">رسائل وروابط مزيفة تشبه البنوك لسرقة كلمات المرور.</p><button onclick="openThreat('التصيد الاحتيالي','يصل الضحية بريد أو رسالة تبدو رسمية تطلب تسجيل الدخول عبر رابط مزيف. عند إدخال البيانات تصل للمخترق مباشرة.','تحقق من عنوان الموقع، لا تضغط روابط الرسائل، فعّل المصادقة الثنائية.','98%')" class="w-full mt-4 bg-red-500 hover:bg-red-400 py-2.5 rounded-xl font-black text-sm">تفاصيل الحماية</button></div></div>
+<div class="threat-card glass card rounded-[22px] overflow-hidden reveal" data-cat="malware"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="bg-orange-500/20 text-orange-300 text-xs font-black px-2 py-1 rounded-full">خطر عالي</span><h3 class="font-black text-lg mt-3">🦠 فيروسات الفدية Ransomware</h3><p class="text-sm text-slate-400 leading-6 mt-1">تشفير كل ملفاتك وطلب مبلغ مالي مقابل فكها.</p><button onclick="openThreat('فيروسات الفدية','برنامج خبيث يشفر صورك وملفاتك ويطلب دفع مبلغ بالعملات الرقمية. غالباً ينتشر من مرفقات مجهولة وبرامج مقرصنة.','انسخ ملفاتك في مكان خارجي، لا تحمل برامج مقرصنة، حدث نظامك.','92%')" class="w-full mt-4 bg-orange-500 hover:bg-orange-400 py-2.5 rounded-xl font-black text-sm">تفاصيل الحماية</button></div></div>
+<div class="threat-card glass card rounded-[22px] overflow-hidden reveal" data-cat="malware"><img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="bg-yellow-500/20 text-yellow-300 text-xs font-black px-2 py-1 rounded-full">خطر متوسط</span><h3 class="font-black text-lg mt-3">🐴 أحصنة طروادة Trojan</h3><p class="text-sm text-slate-400 leading-6 mt-1">برنامج يبدو مفيداً لكنه يفتح باباً سرياً للمخترق.</p><button onclick="openThreat('حصان طروادة','يتنكر في شكل لعبة أو برنامج مجاني، وبعد تثبيته يسمح للمخترق بالتحكم في جهازك وسرقة بياناتك.','حمّل فقط من المتاجر الرسمية واستخدم مضاد فيروسات موثوق.','81%')" class="w-full mt-4 bg-cyan-600 hover:bg-cyan-500 py-2.5 rounded-xl font-black text-sm">تفاصيل الحماية</button></div></div>
+<div class="threat-card glass card rounded-[22px] overflow-hidden reveal" data-cat="network"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="bg-violet-500/20 text-violet-300 text-xs font-black px-2 py-1 rounded-full">هجوم شبكي</span><h3 class="font-black text-lg mt-3">🌐 هجمات DDoS</h3><p class="text-sm text-slate-400 leading-6 mt-1">إغراق الموقع بملايين الطلبات حتى يتوقف عن العمل.</p><button onclick="openThreat('هجمات حجب الخدمة DDoS','آلاف الأجهزة المصابة ترسل طلبات ضخمة لموقع واحد فينهار. تستخدم لتعطيل الشركات والمتاجر.','استخدام CDN وجدران حماية سحابية وتوزيع الحمل على خوادم متعددة.','76%')" class="w-full mt-4 bg-violet-600 hover:bg-violet-500 py-2.5 rounded-xl font-black text-sm">تفاصيل الحماية</button></div></div>
+</div>
+</section>
+
+<!-- LIVE -->
+<section id="live" class="max-w-7xl mx-auto px-4 py-12">
+<div class="grid lg:grid-cols-5 gap-6">
+<div class="lg:col-span-3 relative rounded-[26px] overflow-hidden border border-white/10 min-h-[380px] reveal">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1400&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-70"><div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40"></div>
+<div class="dot" style="top:30%;right:22%"></div><div class="dot" style="top:45%;right:55%;background:#f59e0b"></div><div class="dot" style="top:25%;left:20%;background:#22d3ee"></div><div class="dot" style="bottom:30%;left:38%"></div>
+<div class="relative p-6"><span class="bg-red-500 px-3 py-1.5 rounded-full text-xs font-black animate-pulse">● مباشر الآن</span><h3 class="text-2xl md:text-3xl font-black mt-4">خريطة الهجمات العالمية</h3><p class="text-slate-300 text-sm">محاكاة حية لحركة التهديدات حول العالم</p>
+<div class="grid grid-cols-3 gap-3 mt-8 max-w-md text-center"><div class="glass rounded-2xl p-3"><p id="attacksNow" class="font-black text-cyan-300 text-xl">1,284</p><p class="text-[11px]">هجمة / دقيقة</p></div><div class="glass rounded-2xl p-3"><p id="countriesNow" class="font-black text-emerald-300 text-xl">147</p><p class="text-[11px]">دولة مستهدفة</p></div><div class="glass rounded-2xl p-3"><p class="font-black text-red-300 text-xl">عالي</p><p class="text-[11px]">مستوى الخطر</p></div></div></div>
+</div>
+<div class="lg:col-span-2 glass rounded-[26px] p-5 reveal">
+<div class="flex justify-between items-center"><h3 class="font-black text-lg">📡 سجل الرصد المباشر</h3><span class="text-emerald-400 text-xs font-black">● متصل</span></div>
+<div id="liveLog" class="space-y-3 mt-4 text-sm max-h-[300px] overflow-hidden"></div>
+<button onclick="addLog(true)" class="w-full mt-4 border border-cyan-500/40 text-cyan-300 py-2.5 rounded-xl font-bold hover:bg-cyan-500/10">تحديث الرصد الآن ⟳</button>
+</div>
+</div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="max-w-7xl mx-auto px-4 py-8">
+<div class="text-center reveal"><p class="text-cyan-400 font-black">03 • أدوات تفاعلية</p><h2 class="text-3xl md:text-4xl font-black mt-2">جرّب بنفسك أدوات الحماية</h2></div>
+<div class="grid lg:grid-cols-2 gap-6 mt-8">
+<!-- Password -->
+<div class="glass rounded-[26px] p-6 reveal">
+<h3 class="font-black text-xl">🔑 فاحص قوة كلمة المرور</h3><p class="text-slate-400 text-sm mt-1">لن يتم حفظ كلمة مرورك، الفحص يتم داخل جهازك فقط.</p>
+<div class="relative mt-5"><input id="passInput" type="password" placeholder="اكتب كلمة مرور للتجربة..." class="w-full bg-slate-900 border border-white/10 rounded-2xl px-4 py-4 pl-12 font-bold"><button onclick="togglePass()" class="absolute left-3 top-1/2 -translate-y-1/2 text-xl">👁️</button></div>
+<div class="h-3 bg-slate-800 rounded-full mt-4 overflow-hidden"><div id="passBar" class="h-full w-0 bg-red-500 rounded-full transition-all duration-500"></div></div>
+<div class="flex justify-between mt-3 font-black"><span id="passLabel" class="text-red-400">ابدأ الكتابة...</span><span id="passScore">0%</span></div>
+<div class="grid grid-cols-2 gap-3 mt-4 text-sm">
+<p id="c1" class="text-slate-400">○ 8 أحرف على الأقل</p><p id="c2" class="text-slate-400">○ حرف كبير A-Z</p><p id="c3" class="text-slate-400">○ رقم 0-9</p><p id="c4" class="text-slate-400">○ رمز خاص @#$</p>
+</div>
+<div class="bg-slate-900/80 rounded-2xl p-4 mt-4 flex justify-between"><span class="text-slate-400 text-sm font-bold">⏱️ وقت كسرها تقريباً:</span><b id="crackTime" class="text-cyan-300">—</b></div>
+<button onclick="genPass()" class="w-full mt-4 bg-gradient-to-l from-cyan-500 to-emerald-500 py-3.5 rounded-2xl font-black">✨ توليد كلمة مرور قوية</button>
+<p id="genResult" onclick="copyText(this.innerText)" class="term text-center mt-3 text-emerald-300 font-bold cursor-pointer break-all"></p>
+</div>
+
+<!-- Encryption -->
+<div class="glass rounded-[26px] p-6 reveal">
+<h3 class="font-black text-xl">🔐 مشفّر النصوص السري</h3><p class="text-slate-400 text-sm mt-1">شفّر رسائلك بـ Base64 أو شيفرة قيصر Caesar</p>
+<textarea id="encInput" rows="3" placeholder="اكتب النص هنا... مثال: Ahmed Ayman Fikry" class="w-full bg-slate-900 border border-white/10 rounded-2xl p-4 mt-4"></textarea>
+<div class="flex gap-2 mt-3"><select id="encType" class="flex-1 bg-slate-900 border border-white/10 rounded-xl px-3 py-3 font-bold"><option value="base">Base64 - احترافي</option><option value="caesar">Caesar - إزاحة 3</option><option value="reverse">عكس النص</option></select>
+<button onclick="doEnc(true)" class="bg-cyan-500 px-5 rounded-xl font-black">تشفير</button><button onclick="doEnc(false)" class="bg-emerald-500 px-5 rounded-xl font-black">فك</button></div>
+<div class="bg-black/50 border border-emerald-500/30 rounded-2xl p-4 mt-4 min-h-[74px]"><p class="text-xs text-emerald-400 font-bold mb-1">النتيجة:</p><p id="encOutput" class="term break-all text-emerald-200">...</p></div>
+<button onclick="copyText(document.getElementById('encOutput').innerText)" class="w-full mt-3 glass py-2.5 rounded-xl font-bold">📋 نسخ النتيجة</button>
+</div>
+</div>
+
+<!-- Terminal -->
+<div id="terminalBox" class="mt-6 bg-black rounded-[24px] border border-emerald-500/30 overflow-hidden reveal">
+<div class="bg-slate-900 px-5 py-3 flex items-center justify-between"><div class="flex gap-2"><span class="w-3 h-3 bg-red-500 rounded-full"></span><span class="w-3 h-3 bg-yellow-400 rounded-full"></span><span class="w-3 h-3 bg-emerald-500 rounded-full"></span></div><p class="term text-sm text-slate-300">ahmed@cybershield: ~/security-terminal</p><button onclick="clearTerm()" class="text-xs bg-white/10 px-3 py-1 rounded-full font-bold">مسح</button></div>
+<div id="termBody" class="term p-5 h-[260px] overflow-y-auto text-[14px] leading-7 text-emerald-300"></div>
+<div class="flex border-t border-white/10"><span class="term text-emerald-400 px-4 py-3">ahmed@shield:~$</span><input id="termInput" class="term flex-1 bg-transparent border-0 text-white px-1" placeholder="اكتب help ثم Enter..."></div>
+</div>
+<p class="text-center text-xs text-slate-500 mt-2">أوامر للتجربة: <span class="term text-cyan-300">help | scan | designer | protect | clear</span></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="max-w-5xl mx-auto px-4 py-14">
+<div class="glass2 rounded-[28px] p-6 md:p-8 reveal">
+<div class="flex flex-wrap justify-between gap-3 items-center"><div><p class="text-cyan-300 font-black text-sm">04 • اختبار تفاعلي</p><h2 class="text-2xl md:text-3xl font-black">🛡️ اختبار الوعي السيبراني</h2></div><span class="bg-white text-slate-900 font-black px-4 py-2 rounded-full text-sm">النقاط: <span id="quizScoreLabel">0</span> / 8</span></div>
+<div class="h-2.5 bg-slate-800 rounded-full mt-6 overflow-hidden"><div id="quizProgress" class="h-full bg-gradient-to-l from-cyan-400 to-emerald-400 w-[12%] transition-all"></div></div>
+<div id="quizBox" class="mt-6"></div>
+</div>
+</section>
+
+<!-- INFO / GLOSSARY + CHECKLIST -->
+<section id="info" class="max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2">
+<div class="flex flex-wrap justify-between gap-3 items-center reveal"><div><p class="text-emerald-400 font-black">05 • معلومات عامة</p><h2 class="text-3xl font-black mt-1">قاموس المصطلحات السيبرانية</h2></div><input id="glossSearch" oninput="renderGloss()" placeholder="🔍 ابحث في القاموس..." class="bg-slate-900 border border-white/10 rounded-full px-5 py-3 w-full sm:w-64 font-bold"></div>
+<div id="glossGrid" class="grid sm:grid-cols-2 gap-4 mt-6"></div>
+
+<h2 class="text-2xl font-black mt-10 mb-4">📰 مقالات ومعلومات سريعة</h2>
+<div class="flex gap-2 mb-4 flex-wrap"><button onclick="filterNews('all',this)" class="news-btn tab-active glass px-4 py-2 rounded-full text-sm font-bold">الكل</button><button onclick="filterNews('threat',this)" class="news-btn glass px-4 py-2 rounded-full text-sm font-bold">تهديدات</button><button onclick="filterNews('tip',this)" class="news-btn glass px-4 py-2 rounded-full text-sm font-bold">نصائح</button><button onclick="filterNews('tech',this)" class="news-btn glass px-4 py-2 rounded-full text-sm font-bold">تقنية</button></div>
+<div id="newsGrid" class="grid sm:grid-cols-2 gap-4">
+<article class="news-card glass card rounded-3xl overflow-hidden" data-cat="tip"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="text-emerald-400 text-xs font-black">نصائح • 3 دقائق</span><h3 class="font-black mt-2">لماذا المصادقة الثنائية أهم من كلمة المرور؟</h3><p class="text-sm text-slate-400 leading-6 mt-1">حتى لو سُرقت كلمة مرورك، لن يستطيع المخترق الدخول بدون رمز هاتفك.</p></div></article>
+<article class="news-card glass card rounded-3xl overflow-hidden" data-cat="threat"><img src="https://images.unsplash.com/photo-1551803091-e20673f15770?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="text-red-400 text-xs font-black">تهديدات • 4 دقائق</span><h3 class="font-black mt-2">احتيال الذكاء الاصطناعي وتزييف الصوت</h3><p class="text-sm text-slate-400 leading-6 mt-1">أصبح المحتالون يقلدون أصوات الأقارب لطلب تحويل أموال عاجل.</p></div></article>
+<article class="news-card glass card rounded-3xl overflow-hidden" data-cat="tech"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="text-cyan-400 text-xs font-black">تقنية • 5 دقائق</span><h3 class="font-black mt-2">ما هو الـ VPN ومتى تستخدمه؟</h3><p class="text-sm text-slate-400 leading-6 mt-1">يشفر اتصالك ويخفي موقعك خاصة عند استخدام Wi-Fi عام.</p></div></article>
+<article class="news-card glass card rounded-3xl overflow-hidden" data-cat="tip"><img src="https://images.unsplash.com/photo-1496096265110-f83ad7f96608?q=80&w=800&auto=format&fit=crop" class="h-36 w-full object-cover"><div class="p-5"><span class="text-emerald-400 text-xs font-black">نصائح • 2 دقيقة</span><h3 class="font-black mt-2">قاعدة 3-2-1 للنسخ الاحتياطي</h3><p class="text-sm text-slate-400 leading-6 mt-1">3 نسخ من ملفاتك، على وسيلتين مختلفتين، ونسخة خارج المنزل.</p></div></article>
+</div>
+</div>
+
+<!-- Checklist -->
+<div class="glass rounded-[26px] p-6 h-fit sticky top-24 reveal">
+<div class="flex items-center gap-5"><div class="relative w-[86px] h-[86px] shrink-0"><svg class="w-full h-full progress-ring"><circle cx="43" cy="43" r="36" stroke="#1e293b" stroke-width="9" fill="none"/><circle id="ring" cx="43" cy="43" r="36" stroke="#10b981" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/></svg><span id="checkPercent" class="absolute inset-0 grid place-items-center font-black">0%</span></div><div><h3 class="font-black text-xl">✅ درع الحماية اليومي</h3><p class="text-slate-400 text-sm">أكمل المهام وارفع مستوى أمانك</p><p id="shieldLevel" class="text-red-400 font-black text-sm mt-1">مستواك: ضعيف 🔴</p></div></div>
+<div class="space-y-3 mt-6 check-item text-[15px] font-bold">
+<label class="flex gap-3 bg-white/5 p-3 rounded-2xl cursor-pointer"><input type="checkbox" class="chk" onchange="updateCheck()"> فعّلت المصادقة الثنائية 2FA</label>
+<label class="flex gap-3 bg-white/5 p-3 rounded-2xl cursor-pointer"><input type="checkbox" class="chk" onchange="updateCheck()"> كلمة مرور مختلفة لكل حساب</label>
+<label class="flex gap-3 bg-white/5 p-3 rounded-2xl cursor-pointer"><input type="checkbox" class="chk" onchange="updateCheck()"> حدّثت نظام التشغيل والتطبيقات</label>
+<label class="flex gap-3 bg-white/5 p-3 rounded-2xl cursor-pointer"><input type="checkbox" class="chk" onchange="updateCheck()"> عملت نسخة احتياطية لملفاتي</label>
+<label class="flex gap-3 bg-white/5 p-3 rounded-2xl cursor-pointer"><input type="checkbox" class="chk" onchange="updateCheck()"> لا أضغط روابط مجهولة</label>
+<label class="flex gap-3 bg-white/5 p-3 rounded-2xl cursor-pointer"><input type="checkbox" class="chk" onchange="updateCheck()"> أستخدم مضاد فيروسات موثوق</label>
+</div>
+<button onclick="resetCheck()" class="w-full mt-5 border border-white/15 py-2.5 rounded-xl font-bold">إعادة تعيين القائمة</button>
+</div>
+</section>
+
+<!-- DESIGNER -->
+<section id="designer" class="max-w-7xl mx-auto px-4 py-12">
+<div class="relative rounded-[30px] overflow-hidden reveal">
+<img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-l from-slate-950 via-slate-950/85 to-cyan-950/70"></div>
+<div class="relative p-7 md:p-10 grid md:grid-cols-[auto,1fr,auto] gap-7 items-center">
+<img src="ahmed-hero.png" alt="أحمد أيمن فكري، مصمم ومطور الموقع" class="hero-photo w-32 h-32 md:w-40 md:h-40 rounded-[26px] object-cover border-4 border-cyan-400 neon mx-auto" onerror="
+  this.onerror=null;
+  const portrait=document.getElementById('heroArt').cloneNode(true);
+  portrait.removeAttribute('style');
+  portrait.removeAttribute('class');
+  portrait.setAttribute('viewBox','176 244 384 384');
+  portrait.setAttribute('width','384');
+  portrait.setAttribute('height','384');
+  this.alt=portrait.getAttribute('aria-label');
+  this.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(portrait));
+">
+<div class="text-center md:text-right"><p class="text-cyan-300 font-black">✦ مصمم ومطور الموقع ✦</p><h2 class="text-3xl md:text-5xl font-black mt-2">أحمد أيمن فكري</h2><p class="text-slate-300 leading-8 mt-3 max-w-xl">صمم هذا الموقع لنشر الوعي بالأمن السيبراني بطريقة سهلة وتفاعلية للطلاب والمستخدمين، وجمع أهم المعلومات والأدوات التي تحميك في حياتك الرقمية اليومية.</p><div class="flex flex-wrap gap-2 mt-4 justify-center md:justify-start"><span class="glass px-3 py-1.5 rounded-full text-sm font-bold">💻 تطوير مواقع</span><span class="glass px-3 py-1.5 rounded-full text-sm font-bold">🛡️ أمن سيبراني</span><span class="glass px-3 py-1.5 rounded-full text-sm font-bold">🎨 تصميم واجهات</span></div></div>
+<div class="text-center"><div class="glass rounded-3xl p-5"><p class="text-3xl font-black text-cyan-300">100%</p><p class="text-xs font-bold text-slate-300">موقع توعوي<br>مجاني للجميع</p></div><button onclick="toast('شكراً لزيارتك موقع أحمد أيمن فكري ❤️')" class="mt-3 bg-cyan-500 w-full py-3 rounded-2xl font-black">👋 قل مرحباً</button></div>
+</div></div>
+</section>
+
+<footer class="border-t border-white/10 bg-black/40">
+<div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between gap-4 items-center text-center">
+<p class="font-black">© 2026 <span class="text-cyan-400">CyberShield</span> — جميع الحقوق محفوظة</p>
+<p class="text-slate-400 font-bold">تم التصميم والتطوير بواسطة <span class="text-white font-black text-lg">أحمد أيمن فكري</span> ❤️🛡️</p>
+<div class="flex gap-2"><a href="#home" class="w-10 h-10 glass rounded-full grid place-items-center">↑</a><a href="#quiz" class="w-10 h-10 glass rounded-full grid place-items-center">🎓</a><a href="#tools" class="w-10 h-10 glass rounded-full grid place-items-center">🔐</a></div>
+</div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+<div class="bg-slate-900 border border-cyan-500/30 rounded-[26px] max-w-lg w-full p-7 relative">
+<button onclick="closeModal()" class="absolute top-4 left-4 w-9 h-9 bg-white/10 rounded-full">✕</button>
+<span class="bg-red-500/20 text-red-300 px-3 py-1 rounded-full text-xs font-black">مستوى الخطورة: <span id="mLevel"></span></span>
+<h3 id="mTitle" class="text-2xl font-black mt-4"></h3><p id="mDesc" class="text-slate-300 leading-8 mt-3"></p>
+<div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 mt-4"><p class="font-black text-emerald-300">🛡️ كيف تحمي نفسك؟</p><p id="mProtect" class="text-sm leading-7 text-slate-200 mt-1"></p></div>
+<button onclick="closeModal()" class="w-full bg-cyan-500 py-3 rounded-xl font-black mt-5">فهمت، سأحمي نفسي ✓</button>
+</div></div>
+
+<div id="toast" class="fixed bottom-6 right-1/2 translate-x-1/2 md:translate-x-0 md:right-6 z-[120] bg-emerald-500 text-white font-black px-6 py-3.5 rounded-2xl shadow-2xl hidden"></div>
+
+<script>
+// Menu & Clock
+document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileMenu').classList.toggle('hidden');
+setInterval(()=>{document.getElementById('liveClock').innerText=new Date().toLocaleTimeString('ar-EG')},1000);
+
+// Matrix
+const cv=document.getElementById('matrix'),ctx=cv.getContext('2d');function resize(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}resize();addEventListener('resize',resize);
+const chars='01<>/{}#@$%&AHMED CYBER 1010';let drops=Array(70).fill(1);
+setInterval(()=>{ctx.fillStyle='rgba(2,6,23,0.12)';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#22d3ee';ctx.font='15px monospace';drops.forEach((y,i)=>{let t=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(t,i*18,y*18);drops[i]=y*18>cv.height&&Math.random()>0.97?0:y+1})},55);
+
+// Reveal & counters
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');x.target.querySelectorAll('.counter').forEach(c=>{let t=+c.dataset.target,s=0;let iv=setInterval(()=>{s+=Math.ceil(t/45);if(s>=t){s=t;clearInterval(iv)}c.innerText=s},25)})}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// عدادات الواجهة
+document.querySelectorAll('#home .counter').forEach(c=>{let t=+c.dataset.target,s=0;let iv=setInterval(()=>{s+=Math.ceil(t/45);if(s>=t){s=t;clearInterval(iv)}c.innerText=s},25)});
+
+// Live log
+const places=['مصر 🇪🇬','السعودية 🇸🇦','أمريكا 🇺🇸','روسيا','الصين','ألمانيا','الهند','البرازيل','الإمارات 🇦🇪'];
+const types=['محاولة تصيد','فحص منافذ','هجوم DDoS','برمجية خبيثة','تسجيل دخول مشبوه','محاولة اختراق'];
+let blocked=12847;
+function addLog(manual=false){let log=document.getElementById('liveLog');let d=document.createElement('div');let type=types[Math.floor(Math.random()*types.length)];let danger=type.includes('DDoS')||type.includes('اختراق');d.className='flex justify-between gap-3 bg-white/5 border border-white/5 rounded-2xl px-4 py-3';d.innerHTML=`<span>⚠️ <b>${type}</b><br><small class="text-slate-400">المصدر: ${places[Math.floor(Math.random()*places.length)]}</small></span><span class="${danger?'text-red-400':'text-emerald-400'} font-black text-xs shrink-0">${danger?'تم الرصد':'تم الصد ✓'}</span>`;log.prepend(d);while(log.children.length>5)log.lastChild.remove();blocked+=Math.floor(Math.random()*18)+3;document.getElementById('blockedCount').innerText=blocked.toLocaleString();document.getElementById('attacksNow').innerText=(1200+Math.floor(Math.random()*300)).toLocaleString();if(manual)toast('تم تحديث الرصد المباشر بنجاح 📡')}
+for(let i=0;i<4;i++)addLog();setInterval(addLog,2800);
+
+// Threat filter
+function filterThreat(cat,btn){document.querySelectorAll('.threat-btn').forEach(b=>b.classList.remove('tab-active'));btn.classList.add('tab-active');document.querySelectorAll('.threat-card').forEach(c=>c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none')}
+function openThreat(t,d,p,l){document.getElementById('mTitle').innerText=t;document.getElementById('mDesc').innerText=d;document.getElementById('mProtect').innerText=p;document.getElementById('mLevel').innerText=l;let m=document.getElementById('modal');m.classList.remove('hidden');m.classList.add('flex')}
+function showInfo(t,d){openThreat(t,d,'طبّق هذه القاعدة في كل حساباتك وملفاتك المهمة دائماً.','معلومة أساسية')}
+function closeModal(){let m=document.getElementById('modal');m.classList.add('hidden');m.classList.remove('flex')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+// Password
+const passInput=document.getElementById('passInput');
+function togglePass(){passInput.type=passInput.type==='password'?'text':'password'}
+passInput.addEventListener('input',()=>{let v=passInput.value,s=0;let checks=[v.length>=8,/[A-Z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)];checks.forEach((c,i)=>{let el=document.getElementById('c'+(i+1));el.innerText=(c?'✓ ':'○ ')+el.innerText.slice(2);el.className=c?'text-emerald-400 font-bold':'text-slate-400'});if(v.length>=8)s+=35;if(v.length>=12)s+=15;checks.slice(1).forEach(c=>{if(c)s+=16});if(s>100)s=100;let bar=document.getElementById('passBar');bar.style.width=s+'%';bar.className='h-full rounded-full transition-all duration-500 '+(s<40?'bg-red-500 w-':'bg-red-500')+(s>=40&&s<70?' !bg-yellow-400':s>=70?' !bg-emerald-400':'');document.getElementById('passScore').innerText=s+'%';let lab=document.getElementById('passLabel');lab.innerText=v.length===0?'ابدأ الكتابة...':s<40?'ضعيفة جداً 🔴':s<70?'متوسطة 🟡':'قوية وآمنة 🟢';lab.className=s<40?'text-red-400':s<70?'text-yellow-300':'text-emerald-400';document.getElementById('crackTime').innerText=v.length===0?'—':s<35?'ثواني فقط 😱':s<55?'أيام قليلة':s<75?'سنوات طويلة':'ملايين السنين 🚀';});
+function genPass(){let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$!%*';let p='';for(let i=0;i<16;i++)p+=c[Math.floor(Math.random()*c.length)];document.getElementById('genResult').innerText=p;passInput.value=p;passInput.dispatchEvent(new Event('input'));toast('تم توليد كلمة قوية - اضغط عليها للنسخ ✓')}
+
+// Encryption
+function caesar(t,shift){return t.replace(/[a-z]/gi,ch=>{let b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+shift+26)%26+b)})}
+function doEnc(enc){let v=document.getElementById('encInput').value.trim();if(!v)return toast('اكتب نصاً أولاً ✍️');let type=document.getElementById('encType').value,out='';try{if(type==='base')out=enc?btoa(unescape(encodeURIComponent(v))):decodeURIComponent(escape(atob(v)));else if(type==='caesar')out=caesar(v,enc?3:-3);else out=v.split('').reverse().join('');document.getElementById('encOutput').innerText=out;toast(enc?'تم التشفير بنجاح 🔐':'تم فك التشفير ✓')}catch(e){toast('النص غير صالح لفك التشفير ❌')}}
+function copyText(t){if(!t||t==='...')return;navigator.clipboard.writeText(t);toast('تم النسخ إلى الحافظة 📋')}
+
+// Glossary
+const gloss=[{t:'جدار الحماية Firewall',d:'نظام يراقب حركة الشبكة ويمنع الاتصالات المشبوهة.',i:'fa-fire'}, {t:'التشفير Encryption',d:'تحويل المعلومات لرموز لا تُقرأ إلا بمفتاح خاص.',i:'fa-lock'}, {t:'VPN الشبكة الافتراضية',d:'نفق مشفر يحمي اتصالك خاصة على Wi-Fi العام.',i:'fa-globe'}, {t:'التصيد Phishing',d:'خداعك برسائل مزيفة لسرقة بياناتك.',i:'fa-fish'}, {t:'ثغرة Zero-Day',d:'ثغرة خطيرة لا يوجد لها إصلاح بعد.',i:'fa-bug'}, {t:'المصادقة الثنائية 2FA',d:'خطوة تأكيد إضافية بعد كلمة المرور.',i:'fa-mobile-screen'}, {t:'الهاش Hash',d:'بصمة رقمية فريدة لأي ملف أو كلمة مرور.',i:'fa-fingerprint'}, {t:'SOC مركز العمليات',d:'فريق يراقب الهجمات على مدار 24 ساعة.',i:'fa-eye'}];
+function renderGloss(){let q=(document.getElementById('glossSearch').value||'').trim();document.getElementById('glossGrid').innerHTML=gloss.filter(g=>g.t.includes(q)||g.d.includes(q)).map(g=>`<div class="glass card rounded-3xl p-5"><i class="fa-solid ${g.i} text-cyan-400 text-2xl"></i><h3 class="font-black mt-3">${g.t}</h3><p class="text-sm text-slate-400 leading-6 mt-1">${g.d}</p></div>`).join('')||'<p class="text-slate-400 font-bold">لا توجد نتائج مطابقة</p>'}
+renderGloss();
+function heroSearchFunc(){let q=document.getElementById('heroSearch').value.trim();let r=document.getElementById('searchResult');if(!q){r.innerText='';return}let f=gloss.find(g=>g.t.toLowerCase().includes(q.toLowerCase())||g.d.includes(q));r.innerText=f?`✓ ${f.t}: ${f.d}`:'💡 جرّب: تشفير، VPN، تصيد، جدار الحماية';if(f){document.getElementById('info').scrollIntoView({behavior:'smooth'});document.getElementById('glossSearch').value=q;renderGloss()}}
+
+// News filter
+function filterNews(cat,btn){document.querySelectorAll('.news-btn').forEach(b=>b.classList.remove('tab-active'));btn.classList.add('tab-active');document.querySelectorAll('.news-card').forEach(c=>c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none')}
+
+// Checklist
+function updateCheck(){let all=document.querySelectorAll('.chk'),done=[...all].filter(x=>x.checked).length,p=Math.round(done/all.length*100);document.getElementById('checkPercent').innerText=p+'%';document.getElementById('ring').style.strokeDashoffset=226-(226*p/100);let lvl=document.getElementById('shieldLevel');lvl.innerText=p<35?'مستواك: ضعيف 🔴':p<70?'مستواك: متوسط 🟡':'مستواك: محترف آمن 🟢';lvl.className='font-black text-sm mt-1 '+(p<35?'text-red-400':p<70?'text-yellow-300':'text-emerald-400');if(p===100)toast('مبروك! أكملت درع الحماية 100% 🏆')}
+function resetCheck(){document.querySelectorAll('.chk').forEach(c=>c.checked=false);updateCheck()}
+
+// Quiz
+const quizData=[
+{q:'ما هو التصيد الاحتيالي Phishing؟',o:['فيروس يدمر الهارد','رسالة مزيفة لسرقة بياناتك','برنامج حماية','نوع من التشفير'],a:1,e:'التصيد هو رسائل تبدو رسمية لكنها مزيفة لسرقة كلمات المرور.'},
+{q:'ما أقوى كلمة مرور؟',o:['12345678','ahmed2005','A!x9#Lm2$qP7','password'],a:2,e:'الأقوى هي الطويلة وتحتوي حروفاً وأرقاماً ورموزاً.'},
+{q:'ماذا تفعل إذا وصلك رابط جائزة من رقم مجهول؟',o:['أضغط فوراً','أرسله لأصدقائي','لا أضغط وأتحقق من المصدر','أدخل بياناتي'],a:2,e:'جوائز مجهولة غالباً فخ تصيد، لا تضغط أبداً.'},
+{q:'ما فائدة المصادقة الثنائية 2FA؟',o:['تسريع الإنترنت','حماية إضافية حتى لو سُرقت كلمة المرور','تكبير الشاشة','حذف الفيروسات'],a:1,e:'2FA تطلب رمزاً من هاتفك بجانب كلمة المرور.'},
+{q:'أين الأمان أكثر؟',o:['Wi-Fi مقهى مفتوح','شبكة منزلك المحمية','أي شبكة مجانية','شبكة بدون كلمة مرور'],a:1,e:'الشبكات العامة قد تكون مراقبة، استخدم VPN عند الضرورة.'},
+{q:'متى تحدّث برامجك؟',o:['كل سنة','لا أحتاج تحديث','فور صدور التحديث','عند تعطّل الجهاز فقط'],a:2,e:'التحديثات تسد ثغرات أمنية خطيرة.'},
+{q:'ما علامة الموقع الآمن؟',o:['ألوان جميلة','https وقفل في المتصفح','إعلانات كثيرة','اسم طويل'],a:1,e:'ابحث دائماً عن https والقفل قبل إدخال بياناتك.'},
+{q:'من صمم هذا الموقع التوعوي؟',o:['لا أحد','أحمد أيمن فكري','شركة أجنبية','ذكاء اصطناعي فقط'],a:1,e:'هذا الموقع من تصميم وتطوير أحمد أيمن فكري 🛡️'}];
+let qi=0,score=0,answered=false;
+function renderQuiz(){answered=false;let item=quizData[qi];document.getElementById('quizProgress').style.width=((qi+1)/quizData.length*100)+'%';document.getElementById('quizScoreLabel').innerText=score;document.getElementById('quizBox').innerHTML=`<p class="text-sm text-cyan-300 font-black">السؤال ${qi+1} من ${quizData.length}</p><h3 class="text-xl md:text-2xl font-black mt-2 leading-9">${item.q}</h3><div class="grid md:grid-cols-2 gap-3 mt-5">${item.o.map((o,i)=>`<button onclick="answerQuiz(${i},this)" class="quiz-opt glass text-right p-4 rounded-2xl font-bold hover:border-cyan-400">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><p id="quizExplain" class="hidden mt-4 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-4 leading-7"></p><button id="nextBtn" onclick="nextQuiz()" class="hidden mt-4 bg-cyan-500 px-7 py-3 rounded-xl font-black">${qi===quizData.length-1?'عرض النتيجة النهائية 🏆':'السؤال التالي ←'}</button>`}
+function answerQuiz(i,btn){if(answered)return;answered=true;let item=quizData[qi];document.querySelectorAll('.quiz-opt').forEach((b,idx)=>{b.classList.remove('!bg-emerald-500','!bg-red-500');if(idx===item.a){b.style.background='#059669';b.style.color='white'}else if(idx===i){b.style.background='#dc2626';b.style.color='white'}});if(i===item.a){score++;toast('إجابة صحيحة! أحسنت 🎉')}else toast('إجابة غير صحيحة، تعلّم من الشرح 👇');document.getElementById('quizScoreLabel').innerText=score;let ex=document.getElementById('quizExplain');ex.innerText='💡 '+(i===item.a?'صحيح! ':'الإجابة الصحيحة: '+item.o[item.a]+' — ')+item.e;ex.classList.remove('hidden');document.getElementById('nextBtn').classList.remove('hidden')}
+function nextQuiz(){if(qi<quizData.length-1){qi++;renderQuiz()}else{let msg=score>=7?'🏆 خبير أمن سيبراني! مستواك ممتاز':score>=5?'🛡️ جيد جداً، تحتاج مراجعة بسيطة':'⚠️ تحتاج لتقوية وعيك الرقمي، أعد قراءة الموقع';document.getElementById('quizBox').innerHTML=`<div class="text-center py-8"><p class="text-6xl">${score>=7?'🏆':'🎓'}</p><h3 class="text-3xl font-black mt-4">نتيجتك: ${score} / ${quizData.length}</h3><p class="text-lg text-cyan-200 font-bold mt-2">${msg}</p><p class="text-slate-400 mt-2">اختبار من إعداد: أحمد أيمن فكري</p><button onclick="qi=0;score=0;renderQuiz()" class="bg-gradient-to-l from-cyan-500 to-emerald-500 px-8 py-3.5 rounded-2xl font-black mt-6">🔄 إعادة الاختبار</button></div>`;document.getElementById('quizProgress').style.width='100%'}}
+renderQuiz();
+
+// Terminal
+const termBody=document.getElementById('termBody');
+function printTerm(t,cls='text-emerald-300'){let d=document.createElement('div');d.className=cls;d.innerHTML=t;termBody.appendChild(d);termBody.scrollTop=termBody.scrollHeight}
+function typeLines(){let lines=['<span class="text-cyan-300">CyberShield Terminal v3.0</span> - Designed by Ahmed Ayman Fikry','Initializing firewall... <span class="text-emerald-400">OK ✓</span>','Scanning system... No threats found 🛡️','Type <b class="text-white">help</b> to see available commands.',''];lines.forEach((l,i)=>setTimeout(()=>printTerm(l),i*450))}
+typeLines();
+function openTerminalFocus(){document.getElementById('terminalBox').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('termInput').focus(),600)}
+function clearTerm(){termBody.innerHTML='';printTerm('Terminal cleared. Type help')}
+document.getElementById('termInput').addEventListener('keydown',e=>{if(e.key!=='Enter')return;let cmd=e.target.value.trim().toLowerCase().replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));printTerm(`<span class="text-white">ahmed@shield:~$</span> ${cmd}`,'text-slate-200');e.target.value='';setTimeout(()=>{if(cmd==='help')printTerm('Commands: <span class="text-cyan-300">scan</span> = فحص الجهاز | <span class="text-cyan-300">protect</span> = نصائح الحماية | <span class="text-cyan-300">designer</span> = عن المصمم | <span class="text-cyan-300">clear</span> = مسح');else if(cmd==='scan'){printTerm('🔍 Scanning files... 1,248 files checked');setTimeout(()=>printTerm('✅ Result: Your system is SAFE. 0 threats found.'),700)}else if(cmd==='protect')printTerm('🛡️ 1) 2FA ON &nbsp; 2) Strong Password &nbsp; 3) Update Apps &nbsp; 4) Backup Files &nbsp; 5) Avoid Unknown Links');else if(cmd==='designer')printTerm('👨‍💻 This website was designed & developed by <b class="text-cyan-300">Ahmed Ayman Fikry - أحمد أيمن فكري</b> ❤️');else if(cmd==='clear')clearTerm();else if(cmd===''){}else printTerm(`❌ Unknown command: "${cmd}" - type help`,'text-red-400')},350)});
+
+// Toast
+let toastTimer;function toast(msg){let t=document.getElementById('toast');t.innerText=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),3200)}
+</script>
+</body>
+</html>
