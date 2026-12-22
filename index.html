@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الأمن السيبراني | أحمد أيمن فكري - CyberShield</title>
+<meta name="description" content="موقع توعوي عن الأمن السيبراني والمعلومات العامة: تعلّم حماية بياناتك من التصيد والفيروسات واختبر وعيك الرقمي مع أدوات تفاعلية. تصميم وتطوير أحمد أيمن فكري.">
+<meta name="keywords" content="الأمن السيبراني, حماية المعلومات, التصيد الاحتيالي, التشفير, 2FA, VPN, أمن المعلومات, أحمد أيمن فكري">
+<meta name="author" content="أحمد أيمن فكري">
+<meta name="theme-color" content="#020617">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyberShield | الأمن السيبراني - درعك في العالم الرقمي">
+<meta property="og:description" content="معلومات مبسطة وأدوات تفاعلية واختبارات ذكية لحماية بياناتك الرقمية. تصميم وتطوير أحمد أيمن فكري.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23020617'/%3E%3Cpath d='M50 14 82 26v22c0 20-14 32-32 38-18-6-32-18-32-38V26z' fill='%2306b6d4'/%3E%3Cpath d='M50 26 70 34v14c0 13-9 21-20 25-11-4-20-12-20-25V34z' fill='%2310b981'/%3E%3Cpath d='M42 49l6 7 12-14' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -321,6 +331,7 @@ input,textarea,select{outline:none}input:focus,textarea:focus{border-color:#22d3
 <button onclick="closeModal()" class="w-full bg-cyan-500 py-3 rounded-xl font-black mt-5">فهمت، سأحمي نفسي ✓</button>
 </div></div>
 
+<button id="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى" class="fixed bottom-6 left-6 z-[110] w-12 h-12 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-white text-xl font-black shadow-xl opacity-0 pointer-events-none transition-all duration-300"><i class="fa-solid fa-arrow-up"></i></button>
 <div id="toast" class="fixed bottom-6 right-1/2 translate-x-1/2 md:translate-x-0 md:right-6 z-[120] bg-emerald-500 text-white font-black px-6 py-3.5 rounded-2xl shadow-2xl hidden"></div>
 
 <script>
@@ -356,13 +367,13 @@ document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='
 // Password
 const passInput=document.getElementById('passInput');
 function togglePass(){passInput.type=passInput.type==='password'?'text':'password'}
-passInput.addEventListener('input',()=>{let v=passInput.value,s=0;let checks=[v.length>=8,/[A-Z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)];checks.forEach((c,i)=>{let el=document.getElementById('c'+(i+1));el.innerText=(c?'✓ ':'○ ')+el.innerText.slice(2);el.className=c?'text-emerald-400 font-bold':'text-slate-400'});if(v.length>=8)s+=35;if(v.length>=12)s+=15;checks.slice(1).forEach(c=>{if(c)s+=16});if(s>100)s=100;let bar=document.getElementById('passBar');bar.style.width=s+'%';bar.className='h-full rounded-full transition-all duration-500 '+(s<40?'bg-red-500 w-':'bg-red-500')+(s>=40&&s<70?' !bg-yellow-400':s>=70?' !bg-emerald-400':'');document.getElementById('passScore').innerText=s+'%';let lab=document.getElementById('passLabel');lab.innerText=v.length===0?'ابدأ الكتابة...':s<40?'ضعيفة جداً 🔴':s<70?'متوسطة 🟡':'قوية وآمنة 🟢';lab.className=s<40?'text-red-400':s<70?'text-yellow-300':'text-emerald-400';document.getElementById('crackTime').innerText=v.length===0?'—':s<35?'ثواني فقط 😱':s<55?'أيام قليلة':s<75?'سنوات طويلة':'ملايين السنين 🚀';});
+passInput.addEventListener('input',()=>{let v=passInput.value,s=0;let checks=[v.length>=8,/[A-Z]/.test(v),/[0-9]/.test(v),/[^A-Za-z0-9]/.test(v)];checks.forEach((c,i)=>{let el=document.getElementById('c'+(i+1));el.innerText=(c?'✓ ':'○ ')+el.innerText.slice(2);el.className=c?'text-emerald-400 font-bold':'text-slate-400'});if(v.length>=8)s+=35;if(v.length>=12)s+=15;checks.slice(1).forEach(c=>{if(c)s+=16});if(s>100)s=100;let bar=document.getElementById('passBar');bar.style.width=s+'%';bar.className='h-full rounded-full transition-all duration-500 '+(s<40?'bg-red-500':s<70?'!bg-yellow-400':'!bg-emerald-400');document.getElementById('passScore').innerText=s+'%';let lab=document.getElementById('passLabel');lab.innerText=v.length===0?'ابدأ الكتابة...':s<40?'ضعيفة جداً 🔴':s<70?'متوسطة 🟡':'قوية وآمنة 🟢';lab.className=s<40?'text-red-400':s<70?'text-yellow-300':'text-emerald-400';document.getElementById('crackTime').innerText=v.length===0?'—':s<35?'ثواني فقط 😱':s<55?'أيام قليلة':s<75?'سنوات طويلة':'ملايين السنين 🚀';});
 function genPass(){let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$!%*';let p='';for(let i=0;i<16;i++)p+=c[Math.floor(Math.random()*c.length)];document.getElementById('genResult').innerText=p;passInput.value=p;passInput.dispatchEvent(new Event('input'));toast('تم توليد كلمة قوية - اضغط عليها للنسخ ✓')}
 
 // Encryption
 function caesar(t,shift){return t.replace(/[a-z]/gi,ch=>{let b=ch<='Z'?65:97;return String.fromCharCode((ch.charCodeAt(0)-b+shift+26)%26+b)})}
 function doEnc(enc){let v=document.getElementById('encInput').value.trim();if(!v)return toast('اكتب نصاً أولاً ✍️');let type=document.getElementById('encType').value,out='';try{if(type==='base')out=enc?btoa(unescape(encodeURIComponent(v))):decodeURIComponent(escape(atob(v)));else if(type==='caesar')out=caesar(v,enc?3:-3);else out=v.split('').reverse().join('');document.getElementById('encOutput').innerText=out;toast(enc?'تم التشفير بنجاح 🔐':'تم فك التشفير ✓')}catch(e){toast('النص غير صالح لفك التشفير ❌')}}
-function copyText(t){if(!t||t==='...')return;navigator.clipboard.writeText(t);toast('تم النسخ إلى الحافظة 📋')}
+function copyText(t){if(!t||t==='...')return;let done=()=>toast('تم النسخ إلى الحافظة 📋');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{let ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()})}else{let ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}}
 
 // Glossary
 const gloss=[{t:'جدار الحماية Firewall',d:'نظام يراقب حركة الشبكة ويمنع الاتصالات المشبوهة.',i:'fa-fire'}, {t:'التشفير Encryption',d:'تحويل المعلومات لرموز لا تُقرأ إلا بمفتاح خاص.',i:'fa-lock'}, {t:'VPN الشبكة الافتراضية',d:'نفق مشفر يحمي اتصالك خاصة على Wi-Fi العام.',i:'fa-globe'}, {t:'التصيد Phishing',d:'خداعك برسائل مزيفة لسرقة بياناتك.',i:'fa-fish'}, {t:'ثغرة Zero-Day',d:'ثغرة خطيرة لا يوجد لها إصلاح بعد.',i:'fa-bug'}, {t:'المصادقة الثنائية 2FA',d:'خطوة تأكيد إضافية بعد كلمة المرور.',i:'fa-mobile-screen'}, {t:'الهاش Hash',d:'بصمة رقمية فريدة لأي ملف أو كلمة مرور.',i:'fa-fingerprint'}, {t:'SOC مركز العمليات',d:'فريق يراقب الهجمات على مدار 24 ساعة.',i:'fa-eye'}];
@@ -374,8 +385,10 @@ function heroSearchFunc(){let q=document.getElementById('heroSearch').value.trim
 function filterNews(cat,btn){document.querySelectorAll('.news-btn').forEach(b=>b.classList.remove('tab-active'));btn.classList.add('tab-active');document.querySelectorAll('.news-card').forEach(c=>c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none')}
 
 // Checklist
-function updateCheck(){let all=document.querySelectorAll('.chk'),done=[...all].filter(x=>x.checked).length,p=Math.round(done/all.length*100);document.getElementById('checkPercent').innerText=p+'%';document.getElementById('ring').style.strokeDashoffset=226-(226*p/100);let lvl=document.getElementById('shieldLevel');lvl.innerText=p<35?'مستواك: ضعيف 🔴':p<70?'مستواك: متوسط 🟡':'مستواك: محترف آمن 🟢';lvl.className='font-black text-sm mt-1 '+(p<35?'text-red-400':p<70?'text-yellow-300':'text-emerald-400');if(p===100)toast('مبروك! أكملت درع الحماية 100% 🏆')}
+function updateCheck(){let all=document.querySelectorAll('.chk'),done=[...all].filter(x=>x.checked).length,p=Math.round(done/all.length*100);document.getElementById('checkPercent').innerText=p+'%';document.getElementById('ring').style.strokeDashoffset=226-(226*p/100);let lvl=document.getElementById('shieldLevel');lvl.innerText=p<35?'مستواك: ضعيف 🔴':p<70?'مستواك: متوسط 🟡':'مستواك: محترف آمن 🟢';lvl.className='font-black text-sm mt-1 '+(p<35?'text-red-400':p<70?'text-yellow-300':'text-emerald-400');try{localStorage.setItem('cs_checklist',JSON.stringify([...all].map(x=>x.checked)))}catch(e){}if(p===100)toast('مبروك! أكملت درع الحماية 100% 🏆')}
 function resetCheck(){document.querySelectorAll('.chk').forEach(c=>c.checked=false);updateCheck()}
+(function(){try{let saved=JSON.parse(localStorage.getItem('cs_checklist')||'[]');document.querySelectorAll('.chk').forEach((c,i)=>{if(saved[i])c.checked=true})}catch(e){}updateCheck()})();
+addEventListener('scroll',()=>{let b=document.getElementById('toTop');if(scrollY>500){b.classList.remove('opacity-0','pointer-events-none')}else{b.classList.add('opacity-0','pointer-events-none')}},{passive:true});
 
 // Quiz
 const quizData=[
